@@ -4,75 +4,123 @@
 
 # Network Analysis and Simulation
 
-This project is a collection of tools for network analysis and simulation, based on the course [Network Analysis and Simulation](https://didattica.unipd.it/off/2020/LM/IN/IN2371/002PD/INP9087850/N0).
+Tools and examples to analyze and simulate networks, developed for the course [Network Analysis and Simulation](https://didattica.unipd.it/off/2020/LM/IN/IN2371/002PD/INP9087850/N0) at the University of Padova.
 
-The first part of the course focuses on providing basic statistical and analytical tools for simulation, while the second part is focused on the simulation of networks by means of ns3. 
+| Part | Folder | Content |
+| --- | --- | --- |
+| [Statistical tools](#statistical-tools) | [`statistical_analysis`](theoretical_tools/statistical_analysis) | Confidence intervals, correlations and data visualization |
+| | [`RNG`](theoretical_tools/RNG) | Random number generators and their limits |
+| | [`variance_reduction`](theoretical_tools/variance_reduction) | Antithetic and control variates |
+| [Python simulations](#python-simulations) | [`multihop_GeRaF`](multihop_GeRaF) | Geographic random forwarding |
+| | [`SINR_systems`](SINR_systems) | Systems with noise and interference |
+| | [`single_server_queue`](single_server_queue) | A queue with a single server |
+| [ns-3 simulations](#ns-3-simulations) | [`udp_echo`](udp_echo) | UDP echo between two nodes |
+| | [`bus`](bus) | A point-to-point link and a CSMA bus |
+| | [`TCP/2nodes`](TCP/2nodes) | TCP between two nodes |
+| | [`TCP/overloaded`](TCP/overloaded) | TCP on an overloaded link |
+| | [`wireless_net`](wireless_net) | A network with Wi-Fi, point-to-point and CSMA links |
+| | [`LENA`](LENA) | An LTE network |
 
-## Overview 
-### Mathematical and analytical tools:
-1. **Statistical analysis**: in [statistical_analysis](https://github.com/nicolezattarin/Network-Analysis-Simulation/tree/main/theoretical_tools/statistical_analysis) we explore the use of basic tools (e.g. confidence intervals, correlations, data visualization), testing data samples from both a uniform and a normal distribution;
+## Statistical tools
 
-An example of analysis follows. Consider a sequence of 1000 data, each of which is composed by 48 elements uniformly distributed in [0, 1]. The following figure shows CI and corresponding sample mean, computed on the 48 items, compared with the true mean, represented by the 1000 datasets of 48 elements. The vertical dashed line represents the real mean, and it shows how many times it falls into the computed CI.
+### Confidence intervals
 
-<p align="center">
-  <img src="/theoretical_tools/statistical_analysis/figs/unif_mean_CI.png" width="400" /></p>
-
-
-
-2. **Random number generators**: in [RNG](https://github.com/nicolezattarin/Network-Analysis-Simulation/tree/main/theoretical_tools/RNG) we provide a class for the generation of random numbers (uniform, exponential, geometric, binomial, poisson) and we explore the use and limitations of these generators;
-
-<p float="center">
-  <img src="/theoretical_tools/RNG/results/binomial_time_unif_cdf.png" width="800" /></p>
-
-### Simulation strategies
-1. **Geographic Random Forwarding** (GeRaF) for Ad Hoc and Sensor Networks: Multihop Performance [1][2].
-
-In [multihop_GeRaF](https://github.com/nicolezattarin/Network-Analysis-Simulation/tree/main/multihop_GeRaF)we present a simple implementation of the GeRaF algorithm for the simulation of Ad Hoc and Sensor networks. The algorithm is based on the [1] and [2]. The proposed idea is a forwarding technique based on geographical location of the nodes involved and random selection of the relaying node via contention among receivers. 
-The figure below shows the performances of GeRaF compared with GAF [3]: 
+This example draws 1,000 samples of 48 numbers, uniformly distributed between 0 and 1. For each sample, the figure shows the mean and its confidence interval. The line marks the true mean, so you can see how often the interval contains it.
 
 <p align="center">
-  <img src="multihop_GeRaF/figures/multihop_GeRaF_N100_distance5.png" width="400" /></p>
-  
-2. **SINR systems**: in [SINR_systems](https://github.com/nicolezattarin/Network-Analysis-Simulation/tree/main/SINR_systems) we consider physical systems subjected to noise and interference, in particular we focus on the following scenarios:
- - Packet radio: a packet has to be delivered to an intended user, which is in an area characterized by a Poisson distribution of interferers.
- - Cellular systems: a hexagonal cell is surrounded by cells of the same kind;
- - ALOHA: a multi-access system similar to the packet radio scenario, but in which every user can be potentially the intended receiver or an interferer. 
-We compute success and outage probabilities as function of the specific parameters of the system. Results are obtained with MC simulation and numerical integration with gaussian quadrature rules, in particular a possible outcome for the packet radio scenario follows:
-<p align="center">
-  <img src="SINR_systems/figures/packet_radio.png" width="500" /></p>
-
-3. **Single service queue**: in [single_server_queue](https://github.com/nicolezattarin/Network-Analysis-Simulation/tree/main/single_server_queue) we perform a discrete-time simulation of a single server queue with finite buffer size, under the assumption that arrivals cannot leave in the same slot in which they arrive. We consider the following situations:
-  - P [1 arrival] = P [2 arrivals] = a, P [0 arrival] = 1 − 2a, a ∈ [0, 0.5], and single service time for each user;
-  - P [1 arrival] = P [0 arrival] = 0.5 and geometric service time with mean probability b.
-We can observe the behaviour of the queue state for different values of utilization factor, an example follows:
-<p align="center">
-  <img src="single_server_queue/figures/queue_size_vs_time_a=0.25.png" width="400" /> <img src="single_server_queue/figures/queue_size_vs_time_a=0.33.png" width="400" />
-   <img src="single_server_queue/figures/queue_size_vs_time_a=0.50.png" width="400" />
+  <img src="theoretical_tools/statistical_analysis/figs/unif_mean_CI.png" alt="Confidence intervals of 1,000 samples compared with the true mean" width="400" />
 </p>
 
-### NS3 Network simulation
-In this section we present NS3 network simulations, mostly rearranged from [ns3 tutorial](https://www.nsnam.org/docs/tutorial/html/). In particular, each folder contains the code for the simulation, a file to run it and additional files to visualize the results. Note that these files are meant to be pasted in the scratch directory of ns3 and run from ns3 repository.
+### Random number generators
 
-1. **2-nodes p2p UDP Echo Protocol**: in [udp_echo](https://github.com/nicolezattarin/Network-Analysis-Simulation/tree/main/udp_echo) we present a simple implementation (from ns3 tutorial) of the UDP Echo Protocol for the simulation of 2-nodes p2p networks. The network structure follows:
-<p align="center">
-  <img src="udp_echo/scheme.jpeg" width="400" /></p>
+The `RNG` folder contains a class that generates uniform, exponential, geometric, binomial and Poisson random numbers. It also tests how fast and how reliable these generators are.
 
-2. **Simple p2p-csma BUS protocol**: in [bus](https://github.com/nicolezattarin/Network-Analysis-Simulation/tree/main/bus) we present a simple implementation (from ns3 tutorial) of a bus with a p2p link and a variable number of CSMA nodes; the network structure follows:
 <p align="center">
-  <img src="bus/scheme.jpeg" width="500" /></p>
-  
-3. **2 Nodes TCP**: in [2nodes](https://github.com/nicolezattarin/Network-Analysis-Simulation/tree/main/TCP/2nodes) we perform the simulation of the following system, to test callback functions and tracing:
+  <img src="theoretical_tools/RNG/results/binomial_time_unif_cdf.png" alt="Time needed to generate binomial random numbers" width="800" />
+</p>
+
+## Python simulations
+
+### Geographic random forwarding (GeRaF)
+
+GeRaF [1, 2] is a way to forward packets in ad hoc and sensor networks. Nodes use their geographic position, and the next relay is chosen at random among the nodes that receive the packet. The figure compares it with GAF [3]:
+
 <p align="center">
-  <img src="TCP/2nodes/scheme.png" width="300" /></p>
-  
-4. **Overloaded TCP**: in [overloaded](https://github.com/nicolezattarin/Network-Analysis-Simulation/tree/main/TCP/overloaded) we provide the code to simulate and parse results for the following network:
+  <img src="multihop_GeRaF/figures/multihop_GeRaF_N100_distance5.png" alt="Average number of hops with GeRaF and GAF" width="400" />
+</p>
+
+```bash
+cd multihop_GeRaF
+python simulation.py --distance 5 --N 100 --density 10
+```
+
+### Systems with noise and interference (SINR)
+
+We compute the probability that a packet is received, or lost, in three scenarios:
+
+- **Packet radio.** A packet must reach one user, in an area where the interfering users follow a Poisson distribution.
+- **Cellular systems.** A hexagonal cell is surrounded by cells of the same kind.
+- **ALOHA.** Similar to packet radio, but every user can be either the receiver or a source of interference.
+
+The results come from Monte Carlo simulations and from numerical integration with Gaussian quadrature. This is an example for packet radio:
+
 <p align="center">
-  <img src="TCP/overloaded/scheme.png" width="400" /></p>
+  <img src="SINR_systems/figures/packet_radio.png" alt="Results for the packet radio scenario" width="500" />
+</p>
+
+### Single server queue
+
+This is a discrete-time simulation of a queue with one server and a buffer of limited size. A user cannot leave in the same time slot in which they arrive. We study two cases:
+
+| Case | Arrivals in a slot | Service time |
+| --- | --- | --- |
+| 1 | One or two arrivals with probability $a$ each, and none with probability $1 - 2a$, where $0 \le a \le 0.5$ | One slot per user |
+| 2 | One or no arrivals, with probability 0.5 each | Geometric, with parameter $b$ |
+
+The figures show the size of the queue over time in the first case, for different values of $a$:
+
+<p align="center">
+  <img src="single_server_queue/figures/queue_size_vs_time_a=0.25.png" alt="Queue size over time with a = 0.25" width="400" />
+  <img src="single_server_queue/figures/queue_size_vs_time_a=0.33.png" alt="Queue size over time with a = 0.33" width="400" />
+  <img src="single_server_queue/figures/queue_size_vs_time_a=0.50.png" alt="Queue size over time with a = 0.50" width="400" />
+</p>
+
+## ns-3 simulations
+
+Most of these simulations are adapted from the [ns-3 tutorial](https://www.nsnam.org/docs/tutorial/html/). To run one, copy its `.cc` file to the `scratch` folder of ns-3, then run it from the main folder of ns-3. For example:
+
+```bash
+./waf --run scratch/UdpEchoClientServer
+```
+
+Most folders also contain a script with the commands we used.
+
+**UDP echo.** Two nodes connected by a point-to-point link:
+
+<p align="center">
+  <img src="udp_echo/scheme.jpeg" alt="Two nodes connected by a point-to-point link" width="400" />
+</p>
+
+**Bus.** A point-to-point link and a variable number of CSMA nodes:
+
+<p align="center">
+  <img src="bus/scheme.jpeg" alt="Point-to-point link connected to a CSMA bus" width="500" />
+</p>
+
+**TCP between two nodes.** Used to test callback functions and tracing:
+
+<p align="center">
+  <img src="TCP/2nodes/scheme.png" alt="Network with two TCP nodes" width="300" />
+</p>
+
+**Overloaded TCP.** Simulates a network with an overloaded link:
+
+<p align="center">
+  <img src="TCP/overloaded/scheme.png" alt="Network with an overloaded link" width="400" />
+</p>
 
 ## References
 
-[1] M. Zorzi, R.R. Rao, “Geographic Random Forwarding (GeRaF) for ad hoc and sensor networks: multihop performance,” in IEEE Trans. on Mobile Computing, vol. 2, n. 4, Oct.-Dec. 2003.
-
-[2] M. Zorzi, R.R. Rao, “Geographic Random Forwarding (GeRaF) for ad hoc and sensor networks: energy and latency performance,” in IEEE Trans. on Mobile Computing, vol. 2, n. 4, Oct.-Dec. 2003.
-
-[3] Y. Xu, J. Heidemann, and D. Estrin, “Geography-Informed Energy Conservation for Ad Hoc Routing,” Proc. Seventh Ann. Int’l Conf. Mobile Computing and Networking, July 2001.
+1. M. Zorzi and R. R. Rao. *Geographic Random Forwarding (GeRaF) for Ad Hoc and Sensor Networks: Multihop Performance*. IEEE Transactions on Mobile Computing, 2(4), 2003.
+2. M. Zorzi and R. R. Rao. *Geographic Random Forwarding (GeRaF) for Ad Hoc and Sensor Networks: Energy and Latency Performance*. IEEE Transactions on Mobile Computing, 2(4), 2003.
+3. Y. Xu, J. Heidemann and D. Estrin. *Geography-Informed Energy Conservation for Ad Hoc Routing*. Proceedings of the 7th International Conference on Mobile Computing and Networking, 2001.
