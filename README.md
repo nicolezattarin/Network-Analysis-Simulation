@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover.png" alt="Sawtooth line of a TCP congestion window over time" width="100%" />
+  <img src="assets/cover.png" alt="Cover: antennas and nodes exchanging packets over a hexagonal grid" width="100%" />
 </p>
 
 # Network Analysis and Simulation
